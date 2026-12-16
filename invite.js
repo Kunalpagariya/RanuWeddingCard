@@ -4,7 +4,7 @@ let hi=false,openCard=false,active=false,moved=false,last,origin
 const bridePlan=[
 ['Wednesday, 27 January','बुधवार, 27 जनवरी',[['Moong Haath','मूंगहाथ','3:00 PM','दोपहर 3:00']]],
 ['Saturday, 30 January','शनिवार, 30 जनवरी',[['Vinayak Sthapana','विनायक स्थापना','8:30 AM','सुबह 8:30'],['Haldi Carnival','कार्निवल (हल्दी)','11:30 AM','सुबह 11:30'],['Sangeet','संगीत संध्या','7:00 PM','शाम 7:00']]],
-['Sunday, 31 January','रविवार, 31 जनवरी',[['Kalash','कलश','9:00 AM','सुबह 9:00'],['Mayra','मायरा','11:00 AM','सुबह 11:00'],['Blessings & dinner','आशीर्वाद समारोह एवं प्रीतिभोज','7:00 PM','शाम 7:00'],['Baraat welcome & Toran','बारात स्वागत व तोरण','8:30 PM','शाम 8:30'],['Wedding pheras','मंगल फेरा','11:45 PM','रात 11:45']]]]
+['Sunday, 31 January','रविवार, 31 जनवरी',[['Kalash','कलश','9:00 AM','सुबह 9:00'],['Mayra','मायरा','11:00 AM','सुबह 11:00'],['Reception & Dinner','आशीर्वाद समारोह एवं प्रीतिभोज','7:00 PM','शाम 7:00'],['Baraat welcome & Toran','बारात स्वागत व तोरण','8:30 PM','शाम 8:30'],['Wedding pheras','मंगल फेरा','11:45 PM','रात 11:45']]]]
 const groomPlan=[
  , // January 27 is exclusive to the bride’s family
  [...bridePlan[1].slice(0,2),[
