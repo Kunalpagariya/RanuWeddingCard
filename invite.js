@@ -44,6 +44,7 @@ $('#sides').onkeydown=e=>{
  const groom=e.key==='End'||(e.key!=='Home'&&plan===bridePlan)
  selectSide(groom);$(groom?'#groom':'#bride').focus()
 }
+const venueMaps=['https://maps.app.goo.gl/Mqa246sC9L1PE21K9','https://maps.app.goo.gl/YkrkNodjNamh1VQS9']
 const venues=[['12, Mayur Complex, Hiran Magri, Sector 4, Udaipur','12, मयूर कॉम्प्लेक्स, हिरण मगरी, सेक्टर 4, उदयपुर'],['Oriental Palace Resort, Subhash Nagar, Udaipur','ऑरियंटल पैलेस रिसॉर्ट, सुभाष नगर, उदयपुर']]
 function render(){
  document.documentElement.lang=hi?'hi':'en'
@@ -55,7 +56,7 @@ function render(){
  foil.ariaLabel=openCard?$('#dates').innerText+' '+more:hi?'तारीख जानें':'Reveal wedding dates'
  $('#sides').setAttribute('aria-label',hi?'विवाह कार्यक्रम':'Wedding schedules');if(openCard)$('#filters').innerHTML=['All','27 Jan','30 Jan','31 Jan'].map((n,i)=>i===1&&plan===groomPlan?'':'<button data-day='+i+' aria-pressed='+(day===i)+'>'+(hi?['सभी','27 जन॰','30 जन॰','31 जन॰'][i]:n)+'</button>').join('');if(openCard)$('section').innerHTML=plan.map(([en,h,events],i)=>{
  if(day&&day!==i+1)return "";const v=venues[+!!i]
- return '<article><h3>'+(hi?h:en)+' 2027</h3>'+events.map(([e,n,t,u],k)=>'<div class="row"><span>'+(hi?n:e)+'</span><time>'+(hi?u:t)+'</time><button type="button" class="calIcon" data-event="'+i+'-'+k+'" aria-label="'+(hi?n+' को कैलेंडर में जोड़ें':'Add '+e+' to calendar')+'"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5"/></svg></button></div>').join('')+'<a class="venue" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(i?'24.58428,73.71642':v[0]+', Rajasthan, India')+'"><svg aria-hidden="true" width="26" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="3"/></svg><span><strong>'+(i?v[+hi].split(',')[0]:hi?'सियाल निवास':'Siyal Residence')+'</strong><span>'+(i?v[+hi].split(',').slice(1).join(',').trim():v[+hi])+'</span></span></a></article>'
+ return '<article><h3>'+(hi?h:en)+' 2027</h3>'+events.map(([e,n,t,u],k)=>'<div class="row"><span>'+(hi?n:e)+'</span><time>'+(hi?u:t)+'</time><button type="button" class="calIcon" data-event="'+i+'-'+k+'" aria-label="'+(hi?n+' को कैलेंडर में जोड़ें':'Add '+e+' to calendar')+'"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5"/></svg></button></div>').join('')+'<a class="venue" target="_blank" rel="noopener" href="'+venueMaps[+!!i]+'"><svg aria-hidden="true" width="26" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="3"/></svg><span><strong>'+(i?v[+hi].split(',')[0]:hi?'सियाल निवास':'Siyal Residence')+'</strong><span>'+(i?v[+hi].split(',').slice(1).join(',').trim():v[+hi])+'</span></span></a></article>'
  }).join('')
 }
 $('#lang').onclick=()=>{hi=!hi;render();soundUI();extras()}
@@ -165,7 +166,7 @@ function calendar(i,k){
  const [name,,time]=plan[i][2][k], [h,m,ampm]=time.split(/[: ]/)
  const start=Date.UTC(2027,0,[27,30,31][i],+h%12+(ampm==='PM'?12:0),+m-330)
  const date=n=>new Date(n).toISOString().replace(/[-:]/g,'').split('.')[0]+'Z'
- return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Grisha Pratyush//Invitation//EN','BEGIN:VEVENT','UID:gp2027-'+(plan===groomPlan?'groom-':'')+i+'-'+(plan===bridePlan&&i===2?[0,'mayra',1,2,3][k]:k)+'@wedding.local','DTSTAMP:'+date(Date.now()),'DTSTART:'+date(start),'SUMMARY:'+name+' | Grisha (Ranu) & Pratyush','LOCATION:'+venues[+!!i][0].replaceAll(',', '\\,'),'END:VEVENT','END:VCALENDAR',''].join('\r\n')
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Grisha Pratyush//Invitation//EN','BEGIN:VEVENT','UID:gp2027-'+(plan===groomPlan?'groom-':'')+i+'-'+(plan===bridePlan&&i===2?[0,'mayra',1,2,3][k]:k)+'@wedding.local','DTSTAMP:'+date(Date.now()),'DTSTART:'+date(start),'SUMMARY:'+name+' | Grisha (Ranu) & Pratyush','LOCATION:'+venues[+!!i][0].replaceAll(',', '\\,'),'URL:'+venueMaps[+!!i],'END:VEVENT','END:VCALENDAR',''].join('\r\n')
 }
 $('section').onclick=e=>{
  const btn=e.target.closest('[data-event]');if(!btn)return
