@@ -102,9 +102,9 @@ let optedOut=false,failed=false
 function soundUI(){
  const playing=!track.paused
  music.ariaPressed=String(playing)
- music.ariaLabel=$('#soundText').textContent=playing?(hi?'संगीत रोकें':'Pause music'):(hi?'संगीत सुनें':'Play music')
+ music.ariaLabel=playing?(hi?'संगीत रोकें':'Pause music'):(hi?'संगीत सुनें':'Play music')
  $('#mute').style.display=playing?'none':''
- $('#note').textContent=failed?(hi?'संगीत सुनने के लिए ऊपर टैप करें':'Tap Play music above to start sound'):true?'':hi?'साथ में संगीत बजेगा':'Opens with music'
+ $('#note').textContent=failed?(hi?'संगीत सुनने के लिए ऊपर टैप करें':'Tap the music icon to enable sound'):true?'':hi?'साथ में संगीत बजेगा':'Opens with music'
 }
 function startMusic(){
  if(optedOut||!track.paused)return
@@ -131,9 +131,13 @@ gate.onclick=()=>{
 }
 $('#explore').onclick=()=>{$('#welcome').focus({preventScroll:true});scrollToEl('#welcome')}
 $('#top').onclick=()=>scrollToEl('header')
+const ceremonyTime=Date.parse('2027-01-31T23:45:00+05:30')
 function clock(){
- const mins=Math.ceil((Date.parse('2027-01-31T23:45:00+05:30')-Date.now())/60000)
- $('#clock').textContent=mins<=0?(hi?'शुभ विवाह':'Wedding day'):[Math.floor(mins/1440),Math.floor(mins/60)%24,mins%60].map((v,i)=>v+' '+(hi?['दिन','घंटे','मिनट']:['days','hrs','min'])[i]).join(' · ')
+ const left=Math.ceil((ceremonyTime-Date.now())/1000)
+ const output=$('#clock')
+ if(left<=0){output.textContent=hi?'शुभ विवाह':'Grisha & Pratyush';return}
+ const labels=hi?['दिन','घंटे','मिनट','सेकंड']:['Days','Hours','Minutes','Seconds']
+ output.innerHTML=[Math.floor(left/86400),Math.floor(left/3600)%24,Math.floor(left/60)%60,left%60].map((v,i)=>'<span>'+String(v).padStart(2,'0')+'<small>'+labels[i]+'</small></span>').join('')
 }
 function extras(){
  for(let i=0;i<5;i++)$('#photo'+i).hidden=i!==slide
@@ -142,7 +146,10 @@ function extras(){
  $('#diya span').textContent=lit?(hi?'आपके आशीर्वाद के लिए धन्यवाद':'Thank you for your blessings'):(hi?'दीप जलाएँ':'Tap to light the diya')
  clock()
 }
-extras();setInterval(clock,30000)
+extras();setInterval(clock,1000)
+document.addEventListener('visibilitychange',clock)
+window.addEventListener('pageshow',clock)
+window.addEventListener('focus',clock)
 $('#diya').onclick=()=>{lit=!lit;$('#diya').setAttribute('aria-pressed',String(lit));extras()}
 const flip=$('#flip')
 let x0=null,swipe=false
