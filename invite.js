@@ -4,7 +4,7 @@ let hi=false,openCard=false,active=false,moved=false,last,origin
 const bridePlan=[
 ['Wednesday, 27 January','बुधवार, 27 जनवरी',[['Moong Haath','मूंगहाथ','3:00 PM','दोपहर 3:00']]],
 ['Saturday, 30 January','शनिवार, 30 जनवरी',[['Vinayak Sthapana','विनायक स्थापना','8:30 AM','सुबह 8:30'],['Haldi Carnival','कार्निवल (हल्दी)','11:30 AM','सुबह 11:30'],['Sangeet','संगीत संध्या','7:00 PM','शाम 7:00']]],
-['Sunday, 31 January','रविवार, 31 जनवरी',[['Kalash','कलश','9:00 AM','सुबह 9:00'],['Mayra','मायरा','11:00 AM','सुबह 11:00'],['Reception & Dinner','आशीर्वाद समारोह एवं प्रीतिभोज','7:00 PM','शाम 7:00'],['Baraat welcome & Toran','बारात स्वागत व तोरण','8:30 PM','शाम 8:30'],['Wedding pheras','मंगल फेरा','11:45 PM','रात 11:45']]]]
+['Sunday, 31 January','रविवार, 31 जनवरी',[['Kalash','कलश','9:00 AM','सुबह 9:00'],['Mayra','मायरा','11:00 AM','सुबह 11:00'],['Blessings & dinner','आशीर्वाद समारोह एवं प्रीतिभोज','7:00 PM','शाम 7:00'],['Baraat welcome & Toran','बारात स्वागत व तोरण','8:30 PM','शाम 8:30'],['Wedding pheras','मंगल फेरा','11:45 PM','रात 11:45']]]]
 const groomPlan=[
  , // January 27 is exclusive to the bride’s family
  [...bridePlan[1].slice(0,2),[
@@ -44,7 +44,6 @@ $('#sides').onkeydown=e=>{
  const groom=e.key==='End'||(e.key!=='Home'&&plan===bridePlan)
  selectSide(groom);$(groom?'#groom':'#bride').focus()
 }
-const venueMaps=['https://maps.app.goo.gl/Mqa246sC9L1PE21K9','https://maps.app.goo.gl/YkrkNodjNamh1VQS9']
 const venues=[['12, Mayur Complex, Hiran Magri, Sector 4, Udaipur','12, मयूर कॉम्प्लेक्स, हिरण मगरी, सेक्टर 4, उदयपुर'],['Oriental Palace Resort, Subhash Nagar, Udaipur','ऑरियंटल पैलेस रिसॉर्ट, सुभाष नगर, उदयपुर']]
 function render(){
  document.documentElement.lang=hi?'hi':'en'
@@ -56,13 +55,13 @@ function render(){
  foil.ariaLabel=openCard?$('#dates').innerText+' '+more:hi?'तारीख जानें':'Reveal wedding dates'
  $('#sides').setAttribute('aria-label',hi?'विवाह कार्यक्रम':'Wedding schedules');if(openCard)$('#filters').innerHTML=['All','27 Jan','30 Jan','31 Jan'].map((n,i)=>i===1&&plan===groomPlan?'':'<button data-day='+i+' aria-pressed='+(day===i)+'>'+(hi?['सभी','27 जन॰','30 जन॰','31 जन॰'][i]:n)+'</button>').join('');if(openCard)$('section').innerHTML=plan.map(([en,h,events],i)=>{
  if(day&&day!==i+1)return "";const v=venues[+!!i]
- return '<article><h3>'+(hi?h:en)+' 2027</h3>'+events.map(([e,n,t,u],k)=>'<div class="row"><span>'+(hi?n:e)+'</span><time>'+(hi?u:t)+'</time><button type="button" class="calIcon" data-event="'+i+'-'+k+'" aria-label="'+(hi?n+' को कैलेंडर में जोड़ें':'Add '+e+' to calendar')+'"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5"/></svg></button></div>').join('')+'<a class="venue" target="_blank" rel="noopener" href="'+venueMaps[+!!i]+'"><svg aria-hidden="true" width="26" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="3"/></svg><span><strong>'+(i?v[+hi].split(',')[0]:hi?'सियाल निवास':'Siyal Residence')+'</strong><span>'+(i?v[+hi].split(',').slice(1).join(',').trim():v[+hi])+'</span></span></a></article>'
+ return '<article><h3>'+(hi?h:en)+' 2027</h3>'+events.map(([e,n,t,u],k)=>'<div class="row"><span>'+(hi?n:e)+'</span><time>'+(hi?u:t)+'</time><button type="button" class="calIcon" data-event="'+i+'-'+k+'" aria-label="'+(hi?n+' को कैलेंडर में जोड़ें':'Add '+e+' to calendar')+'"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5"/></svg></button></div>').join('')+'<a class="venue" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(i?'24.58428,73.71642':v[0]+', Rajasthan, India')+'"><svg aria-hidden="true" width="26" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="3"/></svg><span><strong>'+(i?v[+hi].split(',')[0]:hi?'सियाल निवास':'Siyal Residence')+'</strong><span>'+(i?v[+hi].split(',').slice(1).join(',').trim():v[+hi])+'</span></span></a></article>'
  }).join('')
 }
 $('#lang').onclick=()=>{hi=!hi;render();soundUI();extras()}
 render()
 let gold=ctx.createLinearGradient(0,0,840,420)
-;['#c88c34','#edc575','#ffdf92','#dba848','#f6d185','#c68d35'].forEach((color,i)=>gold.addColorStop(i/5,color))
+;['#be795a','#f4b090','#ffe0be','#d89170','#ffd1b2','#c88066'].forEach((color,i)=>gold.addColorStop(i/5,color))
 ctx.fillStyle=gold;ctx.fillRect(0,0,840,462)
 let texture=ctx.getImageData(0,0,840,462)
 for(let i=0;i<texture.data.length;i+=4){let n=(Math.random()-.5)*74;for(let j=0;j<3;j++)texture.data[i+j]+=n}
@@ -120,17 +119,10 @@ music.onclick=()=>{
  soundUI()
 }
 soundUI()
-const gate=$('#gate'),pages=$('#pages'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 const scrollToEl=id=>$(id).scrollIntoView({behavior:reduced?'instant':'smooth'})
-gate.onclick=()=>{
- if(gate.classList.contains('open'))return
- gate.classList.add('parted','open')
- pages.inert=false
- document.body.classList.remove('locked')
- setTimeout(()=>{gate.remove();$('#explore').focus({preventScroll:true})},reduced?0:2210)
- startMusic()
-}
-$('#explore').onclick=()=>{$('#welcome').focus({preventScroll:true});scrollToEl('#welcome')}
+$('#explore').onclick=()=>{startMusic();$('#welcome').focus({preventScroll:true});scrollToEl('#welcome')}
+for(let i=0;i<5;i++)$('#pick'+i).onclick=()=>turn(i-slide)
 $('#top').onclick=()=>scrollToEl('header')
 const ceremonyTime=Date.parse('2027-01-31T23:45:00+05:30')
 function clock(){
@@ -141,6 +133,7 @@ function clock(){
  output.innerHTML=[Math.floor(left/86400),Math.floor(left/3600)%24,Math.floor(left/60)%60,left%60].map((v,i)=>'<span>'+String(v).padStart(2,'0')+'<small>'+labels[i]+'</small></span>').join('')
 }
 function extras(){
+ for(let i=0;i<5;i++)$('#pick'+i).setAttribute('aria-pressed',String(slide===i))
  for(let i=0;i<5;i++)$('#photo'+i).hidden=i!==slide
  $('#caption').textContent=(hi?['गुलाबों वाली शाम','साथ में दर्शन','तुम्हारा साथ','गेंदे की खुशबू','हम दोनों']:['An evening of roses','A moment of prayer','Side by side','Marigold nights','Just us'])[slide]
  $('#counter').textContent=(hi?'टैप या स्वाइप करें':'Tap or swipe to flip')+' · '+(slide+1)+' / 5'
@@ -156,7 +149,7 @@ const flip=$('#flip')
 let x0=null,swipe=false
 function turn(n){
  slide=(slide+n+5)%5;extras()
- if(!reduced)flip.animate([{transform:'rotate(-2deg) rotateY(75deg)'},{transform:'rotate(-2deg) rotateY(0)'}],{duration:400})
+ if(!reduced)flip.animate([{opacity:.4,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:400})
 }
 flip.onpointerdown=e=>{x0=e.clientX;swipe=false;flip.setPointerCapture(e.pointerId)}
 flip.onpointerup=e=>{if(x0!==null&&Math.abs(x0-e.clientX)>35){swipe=true;turn(x0>e.clientX?1:-1)}x0=null}
@@ -166,7 +159,7 @@ function calendar(i,k){
  const [name,,time]=plan[i][2][k], [h,m,ampm]=time.split(/[: ]/)
  const start=Date.UTC(2027,0,[27,30,31][i],+h%12+(ampm==='PM'?12:0),+m-330)
  const date=n=>new Date(n).toISOString().replace(/[-:]/g,'').split('.')[0]+'Z'
- return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Grisha Pratyush//Invitation//EN','BEGIN:VEVENT','UID:gp2027-'+(plan===groomPlan?'groom-':'')+i+'-'+(plan===bridePlan&&i===2?[0,'mayra',1,2,3][k]:k)+'@wedding.local','DTSTAMP:'+date(Date.now()),'DTSTART:'+date(start),'SUMMARY:'+name+' | Grisha (Ranu) & Pratyush','LOCATION:'+venues[+!!i][0].replaceAll(',', '\\,'),'URL:'+venueMaps[+!!i],'END:VEVENT','END:VCALENDAR',''].join('\r\n')
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Grisha Pratyush//Invitation//EN','BEGIN:VEVENT','UID:gp2027-'+(plan===groomPlan?'groom-':'')+i+'-'+(plan===bridePlan&&i===2?[0,'mayra',1,2,3][k]:k)+'@wedding.local','DTSTAMP:'+date(Date.now()),'DTSTART:'+date(start),'SUMMARY:'+name+' | Grisha (Ranu) & Pratyush','LOCATION:'+venues[+!!i][0].replaceAll(',', '\\,'),'END:VEVENT','END:VCALENDAR',''].join('\r\n')
 }
 $('section').onclick=e=>{
  const btn=e.target.closest('[data-event]');if(!btn)return
@@ -175,14 +168,14 @@ $('section').onclick=e=>{
  a.download=(plan===groomPlan?'Groom-':'')+plan[i][2][k][0]+'.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 
-document.body.classList.add('locked','interactive');pages.inert=true;
+document.body.classList.add('interactive');
 
 if(typeof window!=='undefined'){
  const updatePage=()=>{
  const contact=location.hash==='#contacts'
  document.body.classList.toggle('contactOnly',contact)
  if(contact){document.body.classList.remove('locked');$('#contacts').focus();window.scrollTo(0,0)}
- else if(!openCard){document.body.classList.add('locked')}
+ else if(!openCard){scrollToEl('header')}
  else $('#contactLink').focus()
  }
  window.addEventListener('hashchange',updatePage)
