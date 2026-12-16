@@ -11,7 +11,7 @@ const groomPlan=[
  ['Mangal Ganesh Sthapana','मंगल गणेश स्थापना','8:30 AM','सुबह 8:30'],
  ['Rang-e-Haldi','रंग-ए-हल्दी','11:00 AM','सुबह 11:00'],
  ['Sneh Bhoj (Lunch)','स्नेहभोज','12:00 PM','दोपहर 12:00'],
- ['Surmayi Sandhya','सुरमयी संध्या','7:00 PM','शाम 7:00'],
+ ['Sangeet','संगीत','7:00 PM','शाम 7:00'],
  ['Dinner','स्वरुचिभोज','7:00 PM','शाम 7:00']]],
  [...bridePlan[2].slice(0,2),[
  ['Mangal Kalash Sthapana','मंगल कलश स्थापना','9:00 AM','सुबह 9:00'],
@@ -19,7 +19,7 @@ const groomPlan=[
  ['Snehil Mayra','स्नेहिल मायरा','11:00 AM','सुबह 11:00'],
  ['Preeti Bhoj (Lunch)','प्रीति भोज','12:00 PM','दोपहर 12:00'],
  ['Var Nikasi','वर निकासी','6:30 PM','शाम 6:30'],
- ['Dinner','स्वरुचिभोज','7:00 PM','शाम 7:00'],
+ ['Reception','रिसेप्शन','7:00 PM','शाम 7:00'],
  ['Panigrahan Sanskar','पाणिग्रहण संस्कार','11:45 PM','रात 11:45']]]
 ]
 let plan=bridePlan
