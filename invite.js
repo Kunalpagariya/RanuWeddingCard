@@ -4,24 +4,31 @@ let hi=false,openCard=false,active=false,moved=false,last,origin
 const bridePlan=[
 ['Wednesday, 27 January','बुधवार, 27 जनवरी',[['Moong Haath','मूंगहाथ','3:00 PM','दोपहर 3:00']]],
 ['Saturday, 30 January','शनिवार, 30 जनवरी',[['Vinayak Sthapana','विनायक स्थापना','8:30 AM','सुबह 8:30'],['Haldi Carnival','कार्निवल (हल्दी)','11:30 AM','सुबह 11:30'],['Sangeet','संगीत संध्या','7:00 PM','शाम 7:00']]],
-['Sunday, 31 January','रविवार, 31 जनवरी',[['Kalash','कलश','9:00 AM','सुबह 9:00'],['Mayra','मायरा','11:00 AM','सुबह 11:00'],['Reception & Dinner','आशीर्वाद समारोह एवं प्रीतिभोज','7:00 PM','शाम 7:00'],['Baraat welcome & Toran','बारात स्वागत व तोरण','8:30 PM','शाम 8:30'],['Wedding pheras','मंगल फेरा','11:45 PM','रात 11:45']]]]
+['Sunday, 31 January','रविवार, 31 जनवरी',[['Kalash','कलश','9:00 AM','सुबह 9:00'],['Mayra','मायरा','11:00 AM','सुबह 11:00'],['Reception','आशीर्वाद समारोह','7:00 PM','शाम 7:00'],['Baraat welcome & Toran','बारात स्वागत व तोरण','8:30 PM','शाम 8:30'],['Wedding pheras','मंगल फेरा','11:45 PM','रात 11:45']]]]
 const groomPlan=[
  , // January 27 is exclusive to the bride’s family
  [...bridePlan[1].slice(0,2),[
  ['Mangal Ganesh Sthapana','मंगल गणेश स्थापना','8:30 AM','सुबह 8:30'],
  ['Haldi Carnival','हल्दी कार्निवल','11:30 AM','सुबह 11:30'],
- ['Lunch','लंच','12:00 PM','दोपहर 12:00'],
- ['Sangeet','संगीत','7:00 PM','शाम 7:00'],
- ['Dinner','स्वरुचिभोज','7:00 PM','शाम 7:00']]],
+ ['Sangeet','संगीत','7:00 PM','शाम 7:00']]],
  [...bridePlan[2].slice(0,2),[
  ['Mangal Kalash Sthapana','मंगल कलश स्थापना','9:00 AM','सुबह 9:00'],
  ['Shubh Muhurat','शुभ मुहूर्त','10:00 AM','सुबह 10:00'],
  ['Snehil Mayra','स्नेहिल मायरा','11:00 AM','सुबह 11:00'],
- ['Lunch','लंच','12:00 PM','दोपहर 12:00'],
  ['Var Nikasi','वर निकासी','6:30 PM','शाम 6:30'],
  ['Reception','रिसेप्शन','7:00 PM','शाम 7:00'],
  ['Panigrahan Sanskar','पाणिग्रहण संस्कार','11:45 PM','रात 11:45']]]
 ]
+const meals=[["Breakfast", "नाश्ता", "9:00 AM", "सुबह 9:00"], ["Lunch", "लंच", "12:00 PM", "दोपहर 12:00"], ["Dinner", "रात्रि भोज", "7:00 PM", "शाम 7:00"]]
+for(const family of [bridePlan,groomPlan]){
+ for(const i of [1,2]){
+  const rows=family[i][2]
+  rows.forEach((row,k)=>row[4]=(family===groomPlan?'groom-':'')+i+'-'+(family===bridePlan&&i===2?[0,'mayra',1,2,3][k]:family===groomPlan?(i===1?[0,1,3]:[0,1,2,4,5,6])[k]:k))
+  const minutes=t=>{const [h,m,p]=t.split(/[: ]/);return (+h%12+(p==='PM'?12:0))*60+(+m)}
+  meals.forEach((meal,k)=>rows.push([...meal,'meals-'+(29+i)+'-'+k]))
+  rows.sort((a,b)=>minutes(a[2])-minutes(b[2]))
+ }
+}
 let plan=bridePlan
 function selectSide(groom){
  plan=groom?groomPlan:bridePlan
@@ -143,7 +150,7 @@ function clock(){
 function extras(){
  for(let i=0;i<5;i++)$('#photo'+i).hidden=i!==slide
  $('#caption').textContent=(hi?['गुलाबों वाली शाम','साथ में दर्शन','तुम्हारा साथ','गेंदे की खुशबू','हम दोनों']:['An evening of roses','A moment of prayer','Side by side','Marigold nights','Just us'])[slide]
- $('#counter').textContent=(hi?'टैप या स्वाइप करें':'Tap or swipe to flip')+' · '+(slide+1)+' / 5'
+ $('#counter').textContent=(hi?'रोकने के लिए दबाकर रखें':'Hold to pause · Swipe to flip')+' · '+(slide+1)+' / 5'
  $('#diya span').textContent=lit?(hi?'आपके आशीर्वाद के लिए धन्यवाद':'Thank you for your blessings'):(hi?'दीप जलाएँ':'Tap to light the diya')
  clock()
 }
@@ -153,20 +160,47 @@ window.addEventListener('pageshow',clock)
 window.addEventListener('focus',clock)
 $('#diya').onclick=()=>{lit=!lit;$('#diya').setAttribute('aria-pressed',String(lit));extras()}
 const flip=$('#flip')
-let x0=null,swipe=false
+let pointer=null,started=0,x0=0,skipClick=false,visible=false,autoTimer
+function schedulePhoto(){
+ clearTimeout(autoTimer)
+ if(visible&&!document.hidden&&pointer===null)
+  autoTimer=setTimeout(()=>turn(1),3000)
+}
 function turn(n){
  slide=(slide+n+5)%5;extras()
- if(!reduced)flip.animate([{transform:'rotate(-2deg) rotateY(75deg)'},{transform:'rotate(-2deg) rotateY(0)'}],{duration:400})
+ if(!reduced)flip.animate([{transform:'rotate(-2deg) rotateY(65deg)'},{transform:'rotate(-2deg) rotateY(0)'}],{duration:240,easing:'ease-out'})
+ schedulePhoto()
 }
-flip.onpointerdown=e=>{x0=e.clientX;swipe=false;flip.setPointerCapture(e.pointerId)}
-flip.onpointerup=e=>{if(x0!==null&&Math.abs(x0-e.clientX)>35){swipe=true;turn(x0>e.clientX?1:-1)}x0=null}
-flip.onclick=e=>{if(!swipe||!e.detail)turn(1)}
+flip.onpointerdown=e=>{
+ if(pointer!==null||e.button!==0)return
+ pointer=e.pointerId;started=Date.now();x0=e.clientX;skipClick=false
+ clearTimeout(autoTimer)
+ flip.setPointerCapture(pointer)
+}
+function releasePhoto(e){
+ if(pointer===null||e.pointerId!==pointer)return
+ pointer=null
+ const dx=e.clientX-x0,swiped=e.type==='pointerup'&&Math.abs(dx)>35
+ skipClick=swiped||e.type!=='pointerup'||Date.now()-started>=250
+ if(swiped)turn(dx<0?1:-1)
+ else schedulePhoto()
+}
+flip.onpointerup=flip.onpointercancel=flip.onlostpointercapture=releasePhoto
+flip.oncontextmenu=e=>e.preventDefault()
+flip.onclick=e=>{if(!skipClick||!e.detail)turn(1);skipClick=false}
+document.addEventListener('visibilitychange',schedulePhoto)
+if(typeof IntersectionObserver!=='undefined'){
+ new IntersectionObserver(([entry])=>{
+  visible=entry.isIntersecting&&entry.intersectionRatio>=.25
+  schedulePhoto()
+ },{threshold:[0,.25]}).observe(flip)
+}else{visible=true;schedulePhoto()}
 $('#filters').onclick=e=>{if(e.target.dataset.day!==undefined){day=+e.target.dataset.day;render()}}
 function calendar(i,k){
  const [name,,time]=plan[i][2][k], [h,m,ampm]=time.split(/[: ]/)
  const start=Date.UTC(2027,0,[27,30,31][i],+h%12+(ampm==='PM'?12:0),+m-330)
  const date=n=>new Date(n).toISOString().replace(/[-:]/g,'').split('.')[0]+'Z'
- return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Grisha Pratyush//Invitation//EN','BEGIN:VEVENT','UID:gp2027-'+(plan===groomPlan?'groom-':'')+i+'-'+(plan===bridePlan&&i===2?[0,'mayra',1,2,3][k]:k)+'@wedding.local','DTSTAMP:'+date(Date.now()),'DTSTART:'+date(start),'SUMMARY:'+name+' | Grisha (Ranu) & Pratyush','LOCATION:'+venues[+!!i][0].replaceAll(',', '\\,'),'URL:'+venueMaps[+!!i],'END:VEVENT','END:VCALENDAR',''].join('\r\n')
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Grisha Pratyush//Invitation//EN','BEGIN:VEVENT','UID:gp2027-'+(plan[i][2][k][4]||i+'-'+k)+'@wedding.local','DTSTAMP:'+date(Date.now()),'DTSTART:'+date(start),'SUMMARY:'+name+' | Grisha (Ranu) & Pratyush','LOCATION:'+venues[+!!i][0].replaceAll(',', '\\,'),'URL:'+venueMaps[+!!i],'END:VEVENT','END:VCALENDAR',''].join('\r\n')
 }
 $('section').onclick=e=>{
  const btn=e.target.closest('[data-event]');if(!btn)return
@@ -178,6 +212,7 @@ $('section').onclick=e=>{
 document.body.classList.add('locked','interactive');pages.inert=true;
 
 if(typeof window!=='undefined'){
+
  const updatePage=()=>{
  const contact=location.hash==='#contacts'
  document.body.classList.toggle('contactOnly',contact)
